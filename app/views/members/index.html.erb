@@ -53,6 +53,9 @@
   <label>Shown at the top of every page <%= f.text_field :name, value: current_family.name, maxlength: 80, required: true %></label><%= f.submit "Rename" %>
 <% end %>
 
+<h2>Look</h2>
+<p><a href="<%= appearance_path %>">Logo, icon and colors</a> for this <%= terms.group %>.</p>
+
 <h2>In this <%= terms.group %></h2>
 <div class="scroll"><table class="t"><tr><th>Name</th><th>Email</th><th><%= terms.person_col %></th><th>Role</th><th></th></tr>
 <% @memberships.each do |m| %>

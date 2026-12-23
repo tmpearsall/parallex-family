@@ -136,4 +136,16 @@ class DedicatedModeTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_no_match(%r{/slack}, response.body)
   end
+
+  test "the logo, icon and appearance screen live at the site root too" do
+    family.family_assets.create!(kind: "logo", content_type: "image/png", data: "\x89PNG\r\n\x1a\n".b + "x" * 20)
+    sign_in member(role: "organizer")
+    get "/"
+    assert_match(%r{src="/brand/logo\?v=}, response.body)
+    assert_no_match(%r{/f/rowe}, response.body)
+    get "/brand/logo"
+    assert_response :success
+    get "/appearance"
+    assert_response :success
+  end
 end

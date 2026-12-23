@@ -51,6 +51,9 @@ html[data-brand="parallex"] body { font-family: Inter, system-ui, -apple-system,
 html[data-brand="parallex"] h1, html[data-brand="parallex"] h2, html[data-brand="parallex"] .brand { color: var(--navy); }
 html[data-brand="parallex"] .brand { color: var(--acc); }
 
+/* Family logo in the header */
+.brand .logo { height:28px; width:auto; max-width:120px; vertical-align:middle; margin-right:6px; }
+
 /* Pricing */
 .plans { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:24px 0; padding:0; list-style:none; }
 .plan { background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:20px; display:flex; flex-direction:column; gap:10px; min-width:0; }

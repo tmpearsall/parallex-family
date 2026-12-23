@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_10_26_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -128,8 +128,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_160000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "kind", default: "family", null: false
+    t.string "accent"
+    t.string "background"
     t.index ["slug"], name: "index_families_on_slug", unique: true
     t.check_constraint "kind::text = ANY (ARRAY['family'::character varying::text, 'group'::character varying::text])", name: "families_kind"
+  end
+
+  create_table "family_assets", force: :cascade do |t|
+    t.bigint "family_id", null: false
+    t.string "kind", null: false
+    t.string "content_type", null: false
+    t.binary "data", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["family_id", "kind"], name: "index_family_assets_on_family_id_and_kind", unique: true
+    t.index ["family_id"], name: "index_family_assets_on_family_id"
   end
 
   create_table "households", force: :cascade do |t|
@@ -430,6 +443,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_10_26_160000) do
   add_foreign_key "email_logs", "families"
   add_foreign_key "events", "families"
   add_foreign_key "events", "reunions"
+  add_foreign_key "family_assets", "families"
   add_foreign_key "households", "families"
   add_foreign_key "invitations", "families"
   add_foreign_key "invitations", "people"

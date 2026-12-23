@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en"<%= raw %( data-brand="#{ERB::Util.h(Instance.brand)}") if Instance.brand.present? %>>
+<html lang="en"<%= raw %( data-brand="#{ERB::Util.h(Instance.brand)}") if Instance.brand.present? %><% if current_family&.custom_colors? %> data-theme="light" style="<%= current_family.color_style %>"<% end %>>
 <head>
   <title><%= content_for(:title).presence || Instance.app_name %></title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="<%= indexable? ? "index,follow" : "noindex,nofollow,noarchive" %>">
+  <% if current_family && (fav = current_family.asset("favicon")) %><link rel="icon" href="<%= brand_image_path(fav) %>"><% end %>
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
   <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
@@ -11,7 +12,7 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="<%= current_family ? family_home_path(family: current_family.slug) : root_path(family: nil) %>"><%= current_family ? current_family.name : Instance.app_name %></a>
+    <a class="brand" href="<%= current_family ? family_home_path(family: current_family.slug) : root_path(family: nil) %>"><% logo = current_family&.asset("logo") %><% if logo %><img class="logo" src="<%= brand_image_path(logo) %>" alt=""> <% end %><%= current_family ? current_family.name : Instance.app_name %></a>
     <% if user_signed_in? %>
       <% if current_family %>
         <nav class="nav">

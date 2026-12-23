@@ -30,6 +30,10 @@ address, no picker, no platform pages. Routes are built at boot, so the dedicate
 `INSTANCE_MODE=dedicated DEDICATED_FAMILY_SLUG=rowe bin/rails test test/dedicated`.
 `FAMILY_HOST` (comma-separated) locks the site to those hostnames; `MAIL_HOST` sets the host used in email links.
 
+## Making it yours
+
+Organizers open Members, then "Logo, icon and colors": upload a logo and an icon for the browser tab, and pick an accent color (buttons, links) and a background color. Everything else follows from those two. Each family sets its own look; no code change or redeploy. Images are PNG, JPEG, GIF, WebP or ICO up to 512 KB and live in the database. A site with custom colors shows one light or dark page (whichever the background is); a site with none follows each viewer's dark mode. The site name comes from the family name, and the product name in emails from `PRODUCT_NAME`.
+
 ## Email (invitations and reminders)
 
 Mail goes out over any SMTP provider using these variables: `SMTP_ADDRESS`, `SMTP_PORT`

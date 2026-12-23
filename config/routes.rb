@@ -69,6 +69,9 @@ Rails.application.routes.draw do
     end
 
     patch "settings" => "settings#update", as: :settings
+    get   "appearance" => "appearances#edit", as: :appearance
+    patch "appearance" => "appearances#update"
+    get   "brand/:kind" => "brand#show", as: :brand
 
     resources :announcements, only: [ :index, :new, :create ]
 

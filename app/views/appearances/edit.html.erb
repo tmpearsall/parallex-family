@@ -1,0 +1,28 @@
+<% content_for :title, "Appearance" %>
+<h1>Appearance</h1>
+<p class="mut2">Make this <%= terms.group %> look like yours. These apply to <%= current_family.name %> only, and everyone sees them after the page reloads.</p>
+
+<%= form_with url: appearance_path, method: :patch, multipart: true, class: "stack" do |f| %>
+  <h2>Logo</h2>
+  <% if (logo = current_family.asset("logo")) %>
+    <p><img src="<%= brand_image_path(logo) %>" alt="Current logo" style="max-height:60px;max-width:240px"></p>
+    <label class="chk"><%= f.check_box :remove_logo, { checked: false }, "1", "0" %> Remove the logo</label>
+  <% end %>
+  <label>Upload a logo (PNG, JPEG, GIF or WebP, up to 512 KB) <%= f.file_field :logo, accept: "image/png,image/jpeg,image/gif,image/webp" %></label>
+
+  <h2>Icon for the browser tab</h2>
+  <% if current_family.asset("favicon") %>
+    <label class="chk"><%= f.check_box :remove_favicon, { checked: false }, "1", "0" %> Remove the icon</label>
+  <% end %>
+  <label>Upload an icon (PNG or ICO, square, up to 512 KB) <%= f.file_field :favicon, accept: "image/png,image/x-icon,.ico" %></label>
+
+  <h2>Colors</h2>
+  <p class="fine">Accent is the color of buttons and links. Background is the page color. Text colors follow automatically. Leave both empty for the standard look, which also follows the viewer's dark mode. Custom colors use one light or dark page, whichever the background is.</p>
+  <div class="row">
+    <label>Accent <%= f.color_field :accent, value: current_family.accent.presence || Appearance::DEFAULT_ACCENT %></label>
+    <label>Background <%= f.color_field :background, value: current_family.background.presence || Appearance::DEFAULT_BACKGROUND %></label>
+  </div>
+  <label class="chk"><%= f.check_box :reset_colors, { checked: false }, "1", "0" %> Go back to the standard colors (ignore the pickers above)</label>
+
+  <div class="row"><%= f.submit "Save" %> <a href="<%= members_path %>">Back</a></div>
+<% end %>

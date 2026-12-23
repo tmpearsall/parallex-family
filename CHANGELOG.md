@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Appearance screen for organizers (Members page, "Logo, icon and colors"): upload a logo and a browser-tab icon, pick an accent color and a background color. Text, card and border colors follow automatically, button text turns white or near-black for contrast, and a pair of colors too close to each other is refused. Each family sets its own. Images are stored in the database, so no file disk or object storage is needed. Run `bin/rails db:migrate`.
+
 ## 0.1.0 (2026-12-23)
 
 First public release.
