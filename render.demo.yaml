@@ -4,9 +4,9 @@
 # On first start it creates a "Demo Family" and prints a one-time organizer sign-in link in the service's logs
 # (search the logs for "DEMO INVITE LINK").
 databases:
-  - name: family-demo-pg
+  - name: family-demo-db
     plan: free
-    databaseName: family_demo
+    databaseName: family_demo_db
     region: oregon
 
 services:
@@ -26,7 +26,7 @@ services:
         value: public
       - key: DATABASE_URL
         fromDatabase:
-          name: family-demo-pg
+          name: family-demo-db
           property: connectionString
       - key: SECRET_KEY_BASE
         generateValue: true
