@@ -16,4 +16,6 @@ keywords:
   - event-planning
   - genealogy
   - open-source
-# When you tag a release, add `version:` and `date-released:` here so the citation points at that release.
+version: "0.1.0"
+date-released: "2026-12-23"
+# On each release, update `version:` and `date-released:` here.
