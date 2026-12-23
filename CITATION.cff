@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these details."
+title: "Parallex Family"
+type: software
+authors:
+  - family-names: Pearsall
+    given-names: Troy M.
+  - family-names: Pearsall
+    given-names: Hawthorne Hughes
+license: MIT
+repository-code: "https://github.com/tmpearsall/parallex-family"
+abstract: "A private, invite-only Rails app a family, club or committee uses to plan a gathering: family tree, households, date voting, RSVPs, tasks, surveys, reminders and a message board."
+keywords:
+  - rails
+  - family
+  - event-planning
+  - genealogy
+  - open-source
+# When you tag a release, add `version:` and `date-released:` here so the citation points at that release.
