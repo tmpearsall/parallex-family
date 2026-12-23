@@ -16,7 +16,7 @@ services:
     plan: free
     region: oregon
     healthCheckPath: /up
-    dockerCommand: sh -c 'bin/rails db:migrate && bin/rails runner "$DEMO_SEED"; exec ./bin/rails server'
+    dockerCommand: ./bin/demo-start
     envVars:
       - key: INSTANCE_MODE
         value: dedicated

@@ -1,0 +1,7 @@
+#!/bin/bash -e
+# Start script for the free Render demo (render.demo.yaml): migrate, create a "Demo Family" once, then serve.
+# DEMO_SEED holds the Ruby that makes the family; it prints a one-time organizer sign-in link into the logs.
+cd "$(dirname "$0")/.."
+./bin/rails db:migrate
+./bin/rails runner "$DEMO_SEED"
+exec ./bin/rails server
