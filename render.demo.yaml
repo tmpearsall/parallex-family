@@ -1,0 +1,39 @@
+# A throwaway demo on Render's free plans: one web service and one small database, wired together.
+# For looking at the app, not for real family data (the free database expires after 30 days, and the free web
+# service sleeps when idle). Render -> New -> Blueprint -> this repo -> blueprint file path: render.demo.yaml
+# On first start it creates a "Demo Family" and prints a one-time organizer sign-in link in the service's logs
+# (search the logs for "DEMO INVITE LINK").
+databases:
+  - name: family-demo-pg
+    plan: free
+    databaseName: family_demo
+    region: oregon
+
+services:
+  - type: web
+    name: family-demo
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /up
+    dockerCommand: sh -c 'bin/rails db:migrate && bin/rails runner "$DEMO_SEED"; exec ./bin/rails server'
+    envVars:
+      - key: INSTANCE_MODE
+        value: dedicated
+      - key: DEDICATED_FAMILY_SLUG
+        value: demo
+      - key: DB_SCHEMA
+        value: public
+      - key: DATABASE_URL
+        fromDatabase:
+          name: family-demo-pg
+          property: connectionString
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: DEMO_SEED
+        value: |
+          unless Family.exists?
+            f = Family.create!(name: "Demo Family", slug: "demo")
+            _, raw = Invitation.issue!(family: f, email: "organizer@example.com", role: "organizer")
+            puts "DEMO INVITE LINK: https://#{ENV["RENDER_EXTERNAL_HOSTNAME"]}/invite/#{raw}"
+          end
