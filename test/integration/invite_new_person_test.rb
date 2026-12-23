@@ -4,7 +4,7 @@ class InviteNewPersonTest < ActionDispatch::IntegrationTest
   setup do
     @family = Family.create!(name: "Invite Test", slug: "invite-test")
     @org = User.create!(email: "org@example.test", password: "Str0ng!Pass#1", name: "Org")
-    @me = @family.people.create!(first_name: "Thea", last_name: "Test")
+    @me = @family.people.create!(first_name: "Dana", last_name: "Test")
     @family.memberships.create!(user: @org, role: "organizer", person: @me)
     post user_session_path, params: { user: { email: @org.email, password: "Str0ng!Pass#1" } }
   end

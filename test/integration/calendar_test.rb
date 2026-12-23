@@ -21,7 +21,7 @@ class CalendarTest < ActionDispatch::IntegrationTest
   end
 
   test "members add events, see who added them, and remove their own for 48 hours" do
-    u = member(name: "Thea")
+    u = member(name: "Dana")
     sign_in u
     assert_difference "Event.count", 1 do
       post events_path(family: @f), params: { event: { title: "Cookout", starts_on: "2027-07-03", time_note: "2 pm", location: "Park" } }
@@ -29,7 +29,7 @@ class CalendarTest < ActionDispatch::IntegrationTest
     e = family.events.last
     assert_equal u.id, e.created_by_id
     get event_path(e, family: @f)
-    assert_match(/Added by Thea/, response.body)
+    assert_match(/Added by Dana/, response.body)
     assert_difference "Event.count", -1 do
       delete event_path(e, family: @f)
     end

@@ -14,11 +14,11 @@
             <a class="btn" href="<%= url %>" rel="noopener"><%= term == "year" ? "Pay yearly" : term == "once" ? "Buy the pass" : "Subscribe" %></a>
           <% end %>
         <% end %>
-        <% if plan[:links].keys.none? { |t| link_for(plan, t) } %>
-          <a class="btn" href="mailto:troy@parallexllc.com?subject=<%= ERB::Util.url_encode("#{plan[:name]} plan") %>">Get in touch</a>
+        <% if ENV["CONTACT_EMAIL"].present? && plan[:links].keys.none? { |t| link_for(plan, t) } %>
+          <a class="btn" href="mailto:<%= ENV["CONTACT_EMAIL"] %>?subject=<%= ERB::Util.url_encode("#{plan[:name]} plan") %>">Get in touch</a>
         <% end %>
-      <% else %>
-        <a class="btn" href="mailto:troy@parallexllc.com?subject=<%= ERB::Util.url_encode("Free organization") %>">Ask for an organization</a>
+      <% elsif ENV["CONTACT_EMAIL"].present? %>
+        <a class="btn" href="mailto:<%= ENV["CONTACT_EMAIL"] %>?subject=<%= ERB::Util.url_encode("Free organization") %>">Ask for an organization</a>
       <% end %>
     </li>
   <% end %>

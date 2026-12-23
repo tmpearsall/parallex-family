@@ -5,7 +5,7 @@ class OrganizerOwnershipTest < ActionDispatch::IntegrationTest
 
   setup do
     ActionMailer::Base.deliveries.clear
-    @owner = member(role: "organizer", name: "Thea", email: "thea@example.test")
+    @owner = member(role: "organizer", name: "Dana", email: "dana@example.test")
     @org = member(role: "organizer", name: "Cousin", email: "cousin@example.test")
     @mem = member(role: "member", name: "Plain", email: "plain@example.test")
     @f = family.slug
@@ -67,8 +67,8 @@ class OrganizerOwnershipTest < ActionDispatch::IntegrationTest
     assert_equal "Plain", ev.target_label
     assert_equal @owner.id, ev.actor_user_id
     to = ActionMailer::Base.deliveries.flat_map(&:to).sort
-    assert_equal %w[cousin@example.test plain@example.test thea@example.test], to
-    assert_match(/Thea made Plain an organizer/, ActionMailer::Base.deliveries.last.text_part&.body.to_s + ActionMailer::Base.deliveries.last.body.to_s)
+    assert_equal %w[cousin@example.test dana@example.test plain@example.test], to
+    assert_match(/Dana made Plain an organizer/, ActionMailer::Base.deliveries.last.text_part&.body.to_s + ActionMailer::Base.deliveries.last.body.to_s)
     patch member_path(@mm, family: @f, role: "member")
     assert_equal "made_member", MembershipEvent.last.kind
   end
@@ -110,7 +110,7 @@ class OrganizerOwnershipTest < ActionDispatch::IntegrationTest
     sign_in @owner
     patch member_path(@mm, family: @f, role: "organizer")
     get members_path(family: @f)
-    assert_includes response.body, "Thea (owner)"
+    assert_includes response.body, "Dana (owner)"
     assert_includes response.body, "Recent changes to who organizes"
     assert_includes response.body, ">Organizer</option>"
     delete destroy_user_session_path

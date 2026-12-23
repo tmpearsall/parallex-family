@@ -11,11 +11,11 @@ class DedicatedModeTest < ActionDispatch::IntegrationTest
   end
 
   test "the family lives at the site root, with no /f/ in any address" do
-    u = member(name: "Thea")
+    u = member(name: "Dana")
     sign_in u
     get "/"
     assert_response :success
-    assert_match(/Thea|Rowe/, response.body)
+    assert_match(/Dana|Rowe/, response.body)
     assert_no_match(%r{/f/rowe}, response.body)
     assert_match(%r{href="/tree"}, response.body)
     %w[/tree /people /households /reunions /calendar /forum /directory].each do |path|
@@ -98,7 +98,7 @@ class DedicatedModeTest < ActionDispatch::IntegrationTest
 
   test "mail on a dedicated site comes from the family's own name and never says Parallex" do
     f = family
-    u = User.create!(email: "thea-#{SecureRandom.hex(3)}@example.test", password: "Str0ng!Pass#1", name: "Thea")
+    u = User.create!(email: "thea-#{SecureRandom.hex(3)}@example.test", password: "Str0ng!Pass#1", name: "Dana")
     f.memberships.create!(user: u, role: "organizer")
     inv, = Invitation.issue!(family: f, email: "c@example.test", role: "member", invited_by: u)
     mail = InvitationMailer.with(invitation: inv, url: "https://x/invite/y", inviter: u).invite

@@ -6,7 +6,7 @@ class AnnouncementsTest < ActionDispatch::IntegrationTest
   setup do
     ActionMailer::Base.deliveries.clear
     @family = Family.create!(name: "Ann Test", slug: "ann-test")
-    @org = mk("org@example.test", "organizer", "Thea")
+    @org = mk("org@example.test", "organizer", "Dana")
     @a = mk("a@example.test", "member", "Ann")
     @b = mk("b@example.test", "member", "Bob")
     @b.update!(email_reminders: false)
@@ -64,7 +64,7 @@ class AnnouncementsTest < ActionDispatch::IntegrationTest
     h1 = @family.households.create!(name: "Anns")
     h2 = @family.households.create!(name: "Orgs")
     @a.update!(person: @family.people.create!(first_name: "Ann", household: h1))
-    @org.update!(person: @family.people.create!(first_name: "Thea", household: h2))
+    @org.update!(person: @family.people.create!(first_name: "Dana", household: h2))
     r = @family.reunions.create!(title: "Reunion 2027", rsvp_by: Date.current + 10)
     r.rsvps.create!(household: h1, status: "attending", adults: 2)
     got = Announcement.recipients(@family, "rsvp_pending", r).map { |m| m.user.email }

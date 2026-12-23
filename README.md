@@ -1,20 +1,20 @@
 # Parallex Family
 
-A private, invite-only Rails app a family uses to plan a reunion: the family tree, households, date voting,
-RSVPs by household, a "what we need" list anyone can claim, and a message board. Rebuilt from the Streamlit
-prototype at github.com/tmpearsall/genealogy.
+A private, invite-only Rails app a family, a club or a committee uses to plan a gathering: the family tree,
+households, date voting, RSVPs by household, a "what we need" list anyone can claim, surveys, reminders and a
+message board. MIT licensed.
 
 - Multi-tenant: many families, each with its own tree, households, reunions and board, under `/f/<family>/...`.
   One account can belong to several families. The family is found only through the signed-in user's own
   memberships, so a family you are not in is a 404. Roles per family: organizer and member.
 - Joining is by invitation: an organizer pastes one or more emails on the Members page and copies a one-time link
-  (7 days) for each; no email is sent yet. A platform administrator creates families (`/platform/families`, or
+  (7 days) for each, or has the app email it. A platform administrator creates families (`/platform/families`, or
   `bin/rails 'family:create[Name,organizer@email,slug]'`) and can issue a password link; it sees no family's data.
 - The tree stores two facts only: parent-of and partner-of. Siblings, cousins and the rest are derived.
 - A child's date of birth, notes and email can be hidden from everyone but an administrator and the child.
-- Production database: the Parallex Supabase project, schema `family_app`, a role that owns only that schema
-  (`db/parallex_setup.sql`, not yet run). `DATABASE_URL` is the pooled connection string.
-- Colors: two blocks at the top of `app/assets/stylesheets/application.css` (reddish purple; subject to change).
+- Database: PostgreSQL. `DATABASE_URL` is the connection string; `DB_SCHEMA` (default `family_app`) is the schema.
+  `db/setup_database.sql` makes a schema and a limited role that owns only it.
+- Colors: two blocks at the top of `app/assets/stylesheets/application.css`.
 
 ```
 bin/setup   # or: bin/rails db:create db:migrate
@@ -32,7 +32,7 @@ address, no picker, no platform pages. Routes are built at boot, so the dedicate
 
 ## Email (invitations and reminders)
 
-Mail goes out over any SMTP provider using the same variables as Parallex Advisory: `SMTP_ADDRESS`, `SMTP_PORT`
+Mail goes out over any SMTP provider using these variables: `SMTP_ADDRESS`, `SMTP_PORT`
 (587; or 465 with `SMTP_TLS=true`), `SMTP_USERNAME`, `SMTP_PASSWORD`, plus `MAIL_FROM`. Cloudflare Email Service: `smtp.mx.cloudflare.net`, port 465, `SMTP_TLS=true`, username `api_token`, password a Cloudflare API token with Email Sending: Edit. With Resend: `smtp.resend.com`, username `resend`,
 password = an API key, and a verified sending domain. With no `SMTP_ADDRESS` nothing is sent: the Members page shows
 copyable links, and the reminder scheduler stays off.
@@ -104,3 +104,7 @@ signature or a timestamp more than five minutes old is a 401). Statuses show on 
 call page (`/needs_a_call`): bounced or spam-reported addresses, people with no email, members who turned reminders off,
 and for each open survey the people who have not answered and whose email is not confirmed delivered. Phone numbers are
 shown to organizers. Nothing is sent from that page. Log entries older than 90 days are deleted by the daily run.
+
+## License
+
+MIT. See `LICENSE`. Set `CONTACT_EMAIL` to show a "Get in touch" button on the pricing page.

@@ -1,5 +1,5 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: -> { ENV.fetch("MAIL_FROM", "Parallex Family <hello@parallexllc.com>") }
+  default from: -> { ENV.fetch("MAIL_FROM", "Parallex Family <hello@example.com>") }
   layout false
   after_action :tag_for_the_log
 
@@ -22,7 +22,7 @@ class ApplicationMailer < ActionMailer::Base
   # links and sends nothing.
   # What the Members page shows so an organizer can see where mail is going (never the password).
   def self.settings_summary = MailSettings.host.present? ? "through #{MailSettings.host}" : "(no sending service connected)"
-  def self.from_address = ENV.fetch("MAIL_FROM", "Parallex Family <hello@parallexllc.com>")
+  def self.from_address = ENV.fetch("MAIL_FROM", "Parallex Family <hello@example.com>")
 
   def self.configured? = ActionMailer::Base.perform_deliveries && (Rails.env.test? || Rails.env.development? || MailSettings.configured?)
 end

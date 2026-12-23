@@ -2,7 +2,7 @@
 #
 #   multi-tenant (default): the commercial product. Many families under /f/<family>, a platform administrator
 #                           creates them, a person can belong to several.
-#   dedicated:              one family's own site (INSTANCE_MODE=dedicated, DEDICATED_FAMILY_SLUG=upton). The
+#   dedicated:              one family's own site (INSTANCE_MODE=dedicated, DEDICATED_FAMILY_SLUG=smith). The
 #                           family lives at the site root, there is no /f/<family> in any address, no family
 #                           picker and no platform pages.
 module Instance

@@ -5,7 +5,7 @@ class MeetingsTest < ActionDispatch::IntegrationTest
 
   setup do
     ActionMailer::Base.deliveries.clear
-    @org = member(role: "organizer", name: "Thea", email: "thea@example.test")
+    @org = member(role: "organizer", name: "Dana", email: "dana@example.test")
     @mem = member(role: "member", name: "Plain", email: "plain@example.test")
     @f = family.slug
     @reunion = family.reunions.create!(title: "Reunion 2027", starts_on: Date.current + 60)

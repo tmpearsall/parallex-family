@@ -67,24 +67,24 @@ class FeedbackFeaturesTest < ActionDispatch::IntegrationTest
 
   # --- who posted
   test "people and households show who added them" do
-    u = member(name: "Thea")
+    u = member(name: "Dana")
     sign_in u
     post people_path(family: @f), params: { person: { first_name: "Maya" } }
     get person_path(family.people.find_by!(first_name: "Maya"), family: @f)
-    assert_match(/Added by Thea/, response.body)
+    assert_match(/Added by Dana/, response.body)
     post households_path(family: @f), params: { household: { name: "The Thompsons" } }
     get household_path(family.households.find_by!(name: "The Thompsons"), family: @f)
-    assert_match(/Added by Thea/, response.body)
+    assert_match(/Added by Dana/, response.body)
   end
 
   test "an RSVP shows who answered it" do
-    u = member(name: "Thea")
+    u = member(name: "Dana")
     sign_in u
     r = Reunion.create!(family: family, title: "Reunion")
     h = Household.create!(family: family, name: "The Rowes")
     post reunion_rsvps_path(r, family: @f), params: { rsvp: { household_id: h.id, status: "maybe" } }
     get reunion_path(r, family: @f)
-    assert_match(/Thea/, response.body)
+    assert_match(/Dana/, response.body)
   end
 
   # --- phone numbers

@@ -7,7 +7,7 @@ class SurveysTest < ActionDispatch::IntegrationTest
   setup do
     ActionMailer::Base.deliveries.clear
     @family = Family.create!(name: "Survey Test", slug: "survey-test")
-    @org = mk("org@example.test", "organizer", "Thea")
+    @org = mk("org@example.test", "organizer", "Dana")
     @mem = mk("mem@example.test", "member", "Mem")
     @kin = @family.people.create!(first_name: "Kin", last_name: "Person", email: "kin@example.test")
     @noemail = @family.people.create!(first_name: "No", last_name: "Email")
