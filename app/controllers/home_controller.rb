@@ -1,5 +1,7 @@
 class HomeController < TenantController
   def show
+    return redirect_to(welcome_path) if current_membership.welcomed_at.nil?
+
     @reunion = current_family.reunions.upcoming_first.first
     if @reunion
       @headcount = @reunion.headcount

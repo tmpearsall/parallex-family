@@ -25,6 +25,17 @@ class DedicatedModeTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "a new member is welcomed at /welcome, with no /f/ in the address" do
+    sign_in member(welcomed: false)
+    get "/"
+    assert_redirected_to "/welcome"
+    get "/welcome"
+    assert_response :success
+    assert_no_match(%r{/f/rowe}, response.body)
+    post "/welcome"
+    assert_redirected_to "/"
+  end
+
   test "the long address still works for members" do
     sign_in member
     get "/f/rowe/people"

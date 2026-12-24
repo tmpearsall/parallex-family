@@ -11,9 +11,9 @@ class ActiveSupport::TestCase
   end
 
   # A user who belongs to a family (default: the test's family).
-  def member(role: "member", fam: family, person: nil, **user_attrs)
+  def member(role: "member", fam: family, person: nil, welcomed: true, **user_attrs)
     u = make_user(**user_attrs)
-    Membership.create!(family: fam, user: u, role: role, person: person, owner: role == "organizer" && !fam.memberships.exists?(owner: true))   # the first organizer is the owner
+    Membership.create!(family: fam, user: u, role: role, person: person, welcomed_at: (Time.current if welcomed), owner: role == "organizer" && !fam.memberships.exists?(owner: true))   # the first organizer is the owner
     u
   end
 

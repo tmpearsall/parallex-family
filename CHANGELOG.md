@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Welcome page for new members. The first time someone joins a family they land on a short page that says what the site is, what they can do and three things to do first, with a button to the home page. It can be opened again later. Members who are already in are marked as welcomed by the migration, so they never see it. Run `bin/rails db:migrate`.
+
 ## 0.1.0 (2026-12-23)
 
 First public release.

@@ -6,7 +6,7 @@ class HelpAndGettingStartedTest < ActionDispatch::IntegrationTest
   setup do
     @family = Family.create!(name: "Help Test", slug: "help-test")
     @user = User.create!(email: "u@example.test", password: PW, name: "U")
-    @m = @family.memberships.create!(user: @user, role: "member")
+    @m = @family.memberships.create!(user: @user, role: "member", welcomed_at: Time.current)
     post user_session_path, params: { user: { email: @user.email, password: PW } }
   end
 
@@ -29,7 +29,7 @@ class HelpAndGettingStartedTest < ActionDispatch::IntegrationTest
 
   test "a group workspace says teams and events and skips the tree" do
     g = Family.create!(name: "Maple HOA", slug: "maple-hoa", kind: "group")
-    g.memberships.create!(user: @user, role: "member")
+    g.memberships.create!(user: @user, role: "member", welcomed_at: Time.current)
     get "/f/maple-hoa/help"
     assert_response :success
     assert_includes response.body, "Teams"

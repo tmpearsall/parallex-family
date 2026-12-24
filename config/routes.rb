@@ -28,6 +28,8 @@ Rails.application.routes.draw do
   family_scope = Instance.dedicated? ? { path: "(/f/:family)", defaults: { family: Instance.family_slug } } : { path: "/f/:family" }
   scope family_scope[:path], **family_scope.slice(:defaults) do
     get "/" => "home#show", as: :family_home
+    get  "welcome" => "welcomes#show", as: :welcome
+    post "welcome" => "welcomes#create"
     get "tree" => "trees#show", as: :tree
 
     get  "people/export"         => "people_csv#export",  as: :export_people

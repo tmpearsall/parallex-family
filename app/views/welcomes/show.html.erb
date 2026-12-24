@@ -1,0 +1,30 @@
+<% content_for :title, "Welcome · #{current_family.name}" %>
+<h1>Welcome to <%= current_family.name %></h1>
+<p class="mut2">This is a private site for <%= current_family.name %>. Only people who were invited can see it, and nothing here is public.</p>
+
+<h2>What you can do here</h2>
+<ul>
+  <li><strong><a href="<%= people_path %>">People</a>:</strong> everyone you know in one list, with phone, email and mailing address.</li>
+  <% if terms.tree? %><li><strong><a href="<%= tree_path %>">Tree</a>:</strong> see how everyone is connected.</li><% end %>
+  <li><strong><a href="<%= reunions_path %>"><%= terms.Events %></a>:</strong> answer the RSVP, vote on dates and claim a task when something is planned.</li>
+  <li><strong><a href="<%= calendar_path %>">Calendar</a>:</strong> every date in one place, with a link that adds it to your phone's calendar.</li>
+  <li><strong><a href="<%= board_path %>">Forum</a>:</strong> a place to talk.</li>
+</ul>
+
+<h2>Start with three things</h2>
+<ol class="map">
+  <li><span class="n">1</span><div><strong>Find yourself</strong><br><span class="fine">Open People, click your name and press <em>This is me</em>.</span><br><a href="<%= people_path %>">Open People</a></div></li>
+  <li><span class="n">2</span><div><strong>Add your phone and mailing address</strong><br><span class="fine">On your own page, press <em>Edit</em>.</span><% if current_membership.person %><br><a href="<%= edit_person_path(current_membership.person) %>">Edit my information</a><% end %></div></li>
+  <li><span class="n">3</span><div><strong>Add the people you know</strong><br><span class="fine">A first name is enough.</span><br><a href="<%= new_person_path %>">Add a person</a></div></li>
+</ol>
+
+<p class="fine">The name other members see next to your messages is the one you chose when you joined. You can change it any time: click your name at the top right of any page.</p>
+
+<% if organizer? %>
+<div class="card">
+  <strong>You are an organizer.</strong> You can <a href="<%= members_path %>">invite people to log in</a> and set the logo and colors on the <a href="<%= appearance_path %>">Look</a> page. The guide has the rest.
+</div>
+<% end %>
+
+<%= button_to "Go to the home page", welcome_path, method: :post, class: "btn" %>
+<p class="fine"><a href="<%= help_path %>">Read the full guide</a></p>

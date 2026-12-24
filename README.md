@@ -14,7 +14,7 @@ message board. MIT licensed.
 - A child's date of birth, notes and email can be hidden from everyone but an administrator and the child.
 - Database: PostgreSQL. `DATABASE_URL` is the connection string; `DB_SCHEMA` (default `family_app`) is the schema.
   `db/setup_database.sql` makes a schema and a limited role that owns only it.
-- Colors: two blocks at the top of `app/assets/stylesheets/application.css`.
+- Colors, logo and browser-tab icon: each family sets its own on the Appearance screen (organizers, Members page).
 
 ```
 bin/setup   # or: bin/rails db:create db:migrate
